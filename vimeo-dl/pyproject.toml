@@ -1,0 +1,19 @@
+[project]
+name = "vimeo-dl"
+version = "0.1.0"
+description = "Robust Vimeo lecture downloader that works around TLS-fingerprint blocking"
+requires-python = ">=3.9"
+# curl_cffi provides the browser impersonation that beats Vimeo's JA3 gate.
+# 0.14.0 ships a libcurl with broken DNS on some macOS setups, so pin <0.14.
+dependencies = [
+    "curl_cffi>=0.10,<0.14",
+]
+
+[project.scripts]
+vimeo-dl = "vimeo_dl:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
